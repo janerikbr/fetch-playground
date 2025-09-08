@@ -70,6 +70,15 @@ fastify.get("/api/slow", async (request, reply) => {
   return { hello: "world" };
 });
 
+fastify.get("/api/maybe-error", async (request, reply) => {
+  await new Promise((resolve) => setTimeout(resolve, 1000));
+  const error = Math.random() > 0.2;
+  if (error) {
+    return reply.code(500).send({ message: "Internal server error" });
+  }
+  return { hello: "world" };
+});
+
 const start = async () => {
   try {
     await fastify.listen({ port: 3000 });

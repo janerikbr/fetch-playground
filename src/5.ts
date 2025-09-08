@@ -1,4 +1,4 @@
-import { apiBaseUrl } from "./constants.js";
+import { apiBaseUrl } from "./constants.ts";
 const url = new URL("/api/say-hi", apiBaseUrl);
 
 /**
